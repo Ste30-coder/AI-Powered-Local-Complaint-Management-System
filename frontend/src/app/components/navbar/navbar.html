@@ -1,0 +1,26 @@
+<header class="navbar glass">
+  <div class="container nav-content">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">C</span>
+      <span class="logo-text">Civic<span>AI</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active" class="nav-item">Home</a>
+      <a routerLink="/complaints" routerLinkActive="active" class="nav-item">Complaints</a>
+      <a *ngIf="auth.isLoggedIn()" routerLink="/submit" routerLinkActive="active" class="nav-item">Report Issue</a>
+      <a *ngIf="auth.isLoggedIn() && auth.currentUserValue?.is_authority" routerLink="/dashboard" routerLinkActive="active" class="nav-item">Dashboard</a>
+    </nav>
+
+    <div class="nav-actions">
+      <ng-container *ngIf="!auth.isLoggedIn()">
+        <a routerLink="/login" class="nav-item">Login</a>
+        <a routerLink="/register" class="btn-primary">Get Started</a>
+      </ng-container>
+      <ng-container *ngIf="auth.isLoggedIn()">
+        <span class="user-greeting">Hi, {{auth.currentUserValue?.username}}</span>
+        <button (click)="onLogout()" class="btn-logout">Logout</button>
+      </ng-container>
+    </div>
+  </div>
+</header>

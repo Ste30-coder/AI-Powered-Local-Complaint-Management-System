@@ -1,0 +1,61 @@
+<div class="header-section">
+  <h1>Recent Reports</h1>
+  <p>Track reported civic issues in your area.</p>
+</div>
+
+<div class="filters card glass">
+  <div class="filter-controls">
+    <button class="filter-btn active">All Issues</button>
+    <button class="filter-btn">Pending</button>
+    <button class="filter-btn">In Progress</button>
+    <button class="filter-btn">Resolved</button>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loader">Loading reports...</div>
+
+<div class="complaints-grid fade-in" *ngIf="!loading">
+  <div *ngFor="let complaint of complaints" class="complaint-card card">
+    <div class="card-image">
+      <img [src]="complaint.photo" alt="Issue Photo" />
+      <span class="status-badge" [ngClass]="getStatusClass(complaint.status)">
+        {{ complaint.status }}
+      </span>
+    </div>
+    
+    <div class="card-content">
+      <div class="category-row">
+        <span class="category-tag">{{ complaint.department_name || 'Unassigned' }}</span>
+        <span class="priority-score" [title]="'AI Priority Score: ' + (complaint.priority_score | number:'1.1-1')">
+            ★ {{ complaint.priority_score | number:'1.0-0' }}
+        </span>
+      </div>
+      
+      <h3>{{ (complaint.description.length > 50) ? (complaint.description | slice:0:50) + '...' : complaint.description }}</h3>
+      <p class="timestamp">{{ complaint.created_at | date:'mediumDate' }}</p>
+      
+      <div class="ai-verification" *ngIf="complaint.yolo_verified">
+        <span class="verified-icon">✔</span>
+        <span class="ai-label">AI Verified</span>
+        <div class="labels">
+            <span *ngFor="let label of complaint.yolo_labels" class="label-mini">{{ label }}</span>
+        </div>
+      </div>
+      
+      <div class="card-footer">
+        <button class="vote-btn" (click)="onUpvote(complaint.id!)">
+          <span class="arrow">▲</span>
+          <span class="vote-count">{{ complaint.votes }}</span>
+          Upvote
+        </button>
+        <div class="location">
+          <span class="loc-icon">📍</span> GPS Location
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!loading && complaints.length === 0" class="empty-state">
+  <p>No complaints reported yet. Be the first!</p>
+</div>

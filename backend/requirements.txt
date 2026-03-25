@@ -1,0 +1,15 @@
+django>=4.2,<5.0
+djangorestframework
+django-cors-headers
+djangorestframework-simplejwt
+psycopg2-binary
+django-environ
+celery
+redis
+opencv-python
+ultralytics
+scikit-learn
+transformers
+torch
+python-dotenv
+drf-yasg
