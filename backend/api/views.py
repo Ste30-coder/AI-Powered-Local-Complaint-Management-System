@@ -4,7 +4,7 @@ from rest_framework.decorators import action
 from rest_framework_simplejwt.views import TokenObtainPairView
 from .models import User, Complaint, Department, ResolutionProof
 from .serializers import UserSerializer, ComplaintSerializer, DepartmentSerializer, ResolutionProofSerializer
-from ml_worker.tasks import process_complaint_ai
+from ml_worker.tasks import process_complaint_ai, HAS_CELERY
 
 class UserCreateView(generics.CreateAPIView):
     queryset = User.objects.all()
@@ -22,15 +22,12 @@ class ComplaintViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         complaint = serializer.save(user=self.request.user)
-        # Trigger AI process in background (Celery)
-        try:
+        if HAS_CELERY:
             process_complaint_ai.delay(complaint.id)
-            print(f"AI Task Queued for Complaint {complaint.id}")
-        except Exception:
-            # Fallback for local development without Redis/Celery
-            # We call the task function directly (synchronously)
+            print(f"[AI] Task queued for Complaint {complaint.id}")
+        else:
+            # No Redis – run AI synchronously (local dev)
             process_complaint_ai(complaint.id)
-            print(f"AI Processed Synchronously for Complaint {complaint.id}")
 
     @action(detail=True, methods=['post'], permission_classes=[permissions.IsAuthenticated])
     def upvote(self, request, pk=None):

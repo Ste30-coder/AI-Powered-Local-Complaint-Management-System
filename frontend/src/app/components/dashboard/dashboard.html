@@ -1,1 +1,78 @@
-<p>dashboard works!</p>
+<div class="dashboard-page fade-in">
+  <div class="page-header">
+    <h1>Authority Dashboard</h1>
+    <p>Manage and triage all civic complaints.</p>
+  </div>
+
+  <div class="stats-grid" *ngIf="!loading">
+    <div class="stat-card glass">
+      <span class="stat-icon">📋</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ total }}</span>
+        <span class="stat-label">Total Reports</span>
+      </div>
+    </div>
+    <div class="stat-card glass">
+      <span class="stat-icon">🔴</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ open }}</span>
+        <span class="stat-label">Open</span>
+      </div>
+    </div>
+    <div class="stat-card glass">
+      <span class="stat-icon">🟡</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ inProgress }}</span>
+        <span class="stat-label">In Progress</span>
+      </div>
+    </div>
+    <div class="stat-card glass">
+      <span class="stat-icon">✅</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ resolved }}</span>
+        <span class="stat-label">Resolved</span>
+      </div>
+    </div>
+    <div class="stat-card glass">
+      <span class="stat-icon">🤖</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ aiVerified }}</span>
+        <span class="stat-label">AI Verified</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loader">Loading dashboard...</div>
+
+  <div class="section-header" *ngIf="!loading">
+    <h2>All Complaints (Sorted by Priority)</h2>
+  </div>
+
+  <div class="complaints-table card glass" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Description</th>
+          <th>Department</th>
+          <th>Status</th>
+          <th>AI Score</th>
+          <th>Votes</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of complaints">
+          <td>{{ c.id }}</td>
+          <td class="desc-cell">{{ (c.description.length > 60) ? (c.description | slice:0:60) + '...' : c.description }}</td>
+          <td><span class="dept-tag">{{ c.department_name || 'Unassigned' }}</span></td>
+          <td><span class="status-badge" [ngClass]="getStatusClass(c.status)">{{ c.status }}</span></td>
+          <td class="score">★ {{ c.priority_score | number:'1.1-1' }}</td>
+          <td>{{ c.votes }}</td>
+          <td>{{ c.created_at | date:'shortDate' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="complaints.length === 0" class="empty-state">No complaints yet.</div>
+  </div>
+</div>

@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-h5vn9n!)1=ayatyen9o#oy8qmx8+b1(#()pv2h3+q4bdv&c1ts
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
 
 
 # Application definition
@@ -162,3 +162,7 @@ CELERY_ACCEPT_CONTENT = ['application/json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'UTC'
+
+# CORS Settings (allow Angular dev server)
+CORS_ALLOW_ALL_ORIGINS = True  # Restrict to specific origins in production
+CORS_ALLOW_CREDENTIALS = True
